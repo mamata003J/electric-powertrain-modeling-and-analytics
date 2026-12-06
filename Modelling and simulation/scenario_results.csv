@@ -1,0 +1,6 @@
+scenario,consumption_kwh_100km,range_km,soc_end_pct,range_change_pct
+"Baseline (60% regen, 0.5 kW aux)",16.57,517.79,96.29,0.0
+No regenerative braking,18.65,459.93,95.82,-11.17
+Cool day (0 C),19.4,405.73,95.27,-21.64
+Winter (-10 C),20.79,362.52,94.7,-29.99
+"Hot day (35 C, air conditioning)",18.39,466.28,95.88,-9.95
