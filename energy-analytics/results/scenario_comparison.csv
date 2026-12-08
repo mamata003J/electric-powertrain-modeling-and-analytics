@@ -1,0 +1,6 @@
+,Consumption [kWh/100 km],Energy regenerated [kWh],SOC used [%-points],Peak traction power [kW],Estimated range [km],Change vs baseline [%]
+Baseline,19.48,1.27,4.23,81.26,482.65,0.0
+No regenerative braking,25.11,0.0,5.43,81.26,374.28,28.95
+Cabin heating +2 kW (winter),23.77,1.04,5.16,83.26,395.39,22.07
++200 kg payload,20.45,1.39,4.45,87.38,459.64,5.0
+Drag coefficient +10 %,20.19,1.25,4.38,81.85,465.55,3.67

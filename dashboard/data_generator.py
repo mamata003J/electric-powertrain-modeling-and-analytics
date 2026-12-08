@@ -17,7 +17,8 @@ import numpy as np
 
 # Resolve paths relative to this script
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-SIM_DIR = os.path.join(BASE_DIR, "Modelling and simulation")
+REPO_ROOT = os.path.dirname(BASE_DIR)  # dashboard/ sits one level below the repo root
+SIM_DIR = os.path.join(REPO_ROOT, "Modelling and simulation")
 
 # Ensure the simulation directory exists
 os.makedirs(SIM_DIR, exist_ok=True)

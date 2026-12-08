@@ -1,0 +1,23 @@
+,Value
+Duration [s],1800.0
+Distance [km],23.266
+Average speed [km/h],46.533
+Max speed [km/h],131.25
+Peak traction power [kW],81.264
+Peak regen power [kW],38.985
+Average traction power [kW],15.743
+Battery energy out [kWh],5.803
+Energy regenerated [kWh],1.272
+Net battery energy [kWh],4.531
+Consumption [kWh/100 km],19.476
+Consumption [Wh/km],194.76
+Regen share of energy out [%],21.913
+SOC start [%],90.0
+SOC end [%],85.773
+SOC used [%-points],4.227
+Estimated range [km],482.646
+"Motor efficiency, motoring [%]",90.0
+Battery-to-wheel efficiency [%],78.57
+Braking energy at wheels [kWh],1.677
+Braking energy returned to DC side [% of wheel braking],78.254
+Braking energy stored at terminals [% of wheel braking],75.842

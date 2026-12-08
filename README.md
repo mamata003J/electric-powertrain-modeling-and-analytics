@@ -1,4 +1,31 @@
-Team Members & Roles
+# Electric Powertrain Modeling, Energy Analytics and Pilot Design
+
+EV powertrain digital twin for the LAB Electric Mobility Showroom car (Polestar 4 Long Range Dual Motor).
+
+## Repository structure
+
+| Folder | Owner | What is in it |
+|---|---|---|
+| `vehicle-parameters/` | Pratibha Gyawali | Vehicle parameter sheet for the Polestar 4 |
+| `Modelling and simulation/` | Mamata Nepal | Powertrain model (vehicle, gearbox, motor, inverter, battery blocks), WLTP simulation, scenarios, sensitivity, charging, results |
+| `energy-analytics/` | Sajib Chandra Das | Data checks, KPIs (kWh/100 km, range, regen), energy breakdown, scenario comparison, figures and tests |
+| `dashboard/` | Kashif Jawad Mazhar | Streamlit digital twin dashboard |
+| `docs/` | Team | Research papers and references, powertrain equations |
+
+## How to run
+
+```
+pip install -r requirements.txt
+
+# Dashboard (from the repository root)
+streamlit run dashboard/dashboard.py
+
+# Energy analytics: KPIs, figures and tests
+python energy-analytics/run_analysis.py
+pytest energy-analytics/tests
+```
+
+## Team members and roles
 
 	•	Pratibha Gyawali – Powertrain & Vehicles: Understands real electric vehicle systems and decides what the digital twin needs to represent.
 	•	Mamata Nepal – Simulation & Modelling: Develops powertrain models and runs simulations of system behavior.

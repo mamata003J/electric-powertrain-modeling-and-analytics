@@ -14,9 +14,11 @@ st.set_page_config(
 
 # --- PATH RESOLUTION ---
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+REPO_ROOT = os.path.dirname(BASE_DIR)  # dashboard/ sits one level below the repo root
 
 def resolve_sim_dir() -> str:
     candidates = [
+        os.path.join(REPO_ROOT, "Modelling and simulation"),
         os.path.join(BASE_DIR, "Modelling and simulation"),
         BASE_DIR,
     ]
