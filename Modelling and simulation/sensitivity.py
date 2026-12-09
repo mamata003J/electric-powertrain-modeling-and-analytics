@@ -3,9 +3,7 @@ Sensitivity test (WLTP)
 -----------------------
 Change ONE parameter at a time and see how much the consumption changes.
   - most parameters: -10 % and +10 %
-  - gearbox efficiency: -2 and +2 percentage points (+10 % would go above 100 %)
-  - motor and inverter: their LOSSES are changed by -20 % and +20 % (the efficiency
-    comes from a loss map now, so the losses are what is scaled)
+  - gearbox, motor and inverter efficiency: -2 and +2 percentage points (+10 % would go above 100 %)
 Output: sensitivity_results.csv and sensitivity_results.png (tornado chart).
 
 Run:  python sensitivity.py
