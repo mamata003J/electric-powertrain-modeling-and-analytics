@@ -15,7 +15,7 @@
 #     (kerb 2355 kg, Cd 0.269, tyre 255/50 R20, 407 V,
 #      2 x 200 kW / 2 x 343 Nm, motor and inverter 0.90, 16,000 rpm, regen limit 0.3 g)
 #   Team engineering assumptions (agreed 29 Nov 2026; the sheet's values were assumed too):
-#     frontal area 2.60 m2 (sheet 3.10), Crr 0.009 (sheet 280 N), gear ratio 11, gearbox efficiency 0.97
+#     frontal area 2.60 m2 (sheet 3.10), Crr 0.009 (sheet 280 N), gear ratio 9.0, gearbox efficiency 0.97
 # Simplification: the car has two motors (front + rear). Here they are treated as
 # ONE combined motor with the total power and torque of both.
 # Wheels: 20" (tyre 255/50 R20) from the team sheet.
@@ -25,7 +25,7 @@ vehicle:
   rotating_mass_factor: 1.05  # [assumed]
   frontal_area_m2: 2.60       # [team assumption, 29 Nov] 0.85 x width 1.994 m x height 1.534 m [official]
                               # (sheet v2 gives approx. 3.10 "not found"; that is larger than width x height = 3.06 m2)
-  drag_coefficient: 0.269     # [official] team vehicle sheet, Nov 2026 (was 0.26 from evkx.net)
+  drag_coefficient: 0.269     # [official] team vehicle sheet
   rolling_resistance_coeff: 0.009   # [team assumption, 29 Nov] typical modern EV tyre (0.008-0.010)
                                     # (sheet v2 assumed 280 N = Crr 0.0116 at 2455 kg)
   wheel_radius_m: 0.3815      # [estimate] from tyre 255/50 R20 [team sheet]: 20*25.4/2 + 0.50*255 mm
@@ -33,7 +33,7 @@ vehicle:
   gravity_ms2: 9.81           # constant
 
 transmission:
-  gear_ratio: 11.0            # [assumed] not in the sheet; gives ~15,300 rpm at 200 km/h top speed [official]
+  gear_ratio: 9.0             # [assumed] not in the sheet; a typical EV is about 9 (~12,500 rpm at 200 km/h top speed [official])
   efficiency: 0.97            # [assumed]
 
 motor:                         # two PMSMs (front + rear), modelled as one combined motor
@@ -48,7 +48,7 @@ motor:                         # two PMSMs (front + rear), modelled as one combi
   loss_c0: 300                # [assumed]
 
 inverter:
-  efficiency: 0.90            # [team sheet, marked assumed there] (was 0.97)
+  efficiency: 0.90            # [team sheet, marked assumed there]
 
 battery:
   cells_in_series: 110        # [estimate] 407 V nominal [team sheet v2] / 3.71 V per cell = 110 (408 V) (evkx says 102s2p)

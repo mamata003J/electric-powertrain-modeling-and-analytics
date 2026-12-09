@@ -25,10 +25,8 @@ back when braking, where the energy goes, and what changes the result. The outpu
 
 ## 2. The vehicle
 
-*The project modelled a Polestar 2 until 4 Nov 2026; it moved to the Polestar 4 after we checked the real showroom car.*
-
 **Polestar 4 Long Range Dual Motor (2025, Performance pack)**, the car in the LAB showroom
-(checked 4 Nov 2026). Values come from Pratibha's final sheet **Vehicle_v2_29Nov**. Where the
+(checked 4 Nov 2026). Values come from Pratibha's final sheet **Polestar4_Vehicle_Parameters.docx** (in `vehicle-parameters/` at the repo root). Where the
 sheet itself only had an assumed value, the team chose an engineering assumption:
 
 | Value | Used | Source |
@@ -41,7 +39,7 @@ sheet itself only had an assumed value, the team chose an engineering assumption
 | Battery | 94 kWh usable, 407 V nominal | official (sheet) |
 | Motors | 2 × 200 kW, 2 × 343 Nm, modelled as one 400 kW motor | official (sheet) |
 | Motor / inverter efficiency | 0.90 / 0.90 (constant) | **assumed** in the sheet |
-| Gear ratio / gearbox efficiency | 11 / 0.97 | **team assumption** (not in the sheet) |
+| Gear ratio / gearbox efficiency | 9.0 / 0.97 | **team assumption** (not in the sheet) |
 | Auxiliary load | 300 W | assumption |
 
 Every value in `vehicle-parameters/polestar4_lr_dual_2025.yaml` is tagged with its source.
@@ -90,7 +88,7 @@ braking). Losses are always ≥ 0. All data in SI units; km/h and kWh only in re
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1          # Windows (macOS/Linux: source .venv/bin/activate)
-pip install -r requirements.txt
+pip install -r ../requirements.txt
 
 python run_analysis.py              # writes all tables and figures to results/
 python -m pytest -q                 # runs the 13 tests
@@ -151,11 +149,14 @@ All numbers are in `results/*.csv` and are written by `run_analysis.py`; none ar
 
 ### Two model implementations agree
 
-Mamata's powertrain model, written separately from mine, reportedly gives **19.49 kWh/100 km**
-with the same car values (mine: **19.48**). This is **agreement between two model
-implementations**: it shows that both codes calculate the same physics in the same way. It is
-**not** real-world validation, because both use the same assumed values. Her code and output
-files are not in this repository, so I have not verified her number myself here.
+Mamata's powertrain model (`Modelling and simulation/` in this repository), written separately
+from mine, gives **19.5 kWh/100 km** (19.53) on WLTP with the same car values (mine: **19.48**,
+0.3 % apart). This is **agreement between two model implementations**: it shows that both codes
+calculate the same physics in the same way. It is **not** real-world validation, because both use
+the same assumed values.
+
+The range differs only by definition: mine is the full 94 kWh usable divided by the consumption
+(**483 km**); hers drives WLTP repeatedly from 100 % down to 10 % SoC (**438 km**).
 
 ### Comparison with Polestar's published figures
 
@@ -224,9 +225,8 @@ ready for Kashif's dashboard.
 ## Project structure
 
 ```
-emdt-analytics/
+energy-analytics/
 ├── run_analysis.py           main script – runs the 7 steps in order
-├── requirements.txt          Python packages
 ├── vehicle-parameters/
 │   └── polestar4_lr_dual_2025.yaml     showroom car (used), each value tagged with its source
 ├── input-data/drive-cycles/wltc_class3b.csv  official WLTC Class 3b speed profile
@@ -261,6 +261,6 @@ emdt-analytics/
 * European Commission JRC, `wltp` – https://github.com/JRCSTU/wltp (EUPL 1.1) – speed-profile data.
 * Polestar, *Polestar 4 technical specifications* – https://www.polestar.com/uk/polestar-4/specifications/
 * EVKX, *Polestar 4 Long range Dual motor* – https://evkx.net/models/polestar/4/4_long_range_dual_motor/specifications
-* Team vehicle sheet *Vehicle_v2_29Nov* (P. Gyawali, 29 Nov 2026).
+* Team vehicle sheet *Polestar4_Vehicle_Parameters.docx* (P. Gyawali, 29 Nov 2026).
 * J. Larminie, J. Lowry, *Electric Vehicle Technology Explained*, 2nd ed., Wiley, 2012.
 * M. Ehsani et al., *Modern Electric, Hybrid Electric, and Fuel Cell Vehicles*, 3rd ed., CRC Press, 2018.
