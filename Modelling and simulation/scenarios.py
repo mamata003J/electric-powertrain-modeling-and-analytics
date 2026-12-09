@@ -24,7 +24,7 @@ from temperature import params_at_temperature
 
 SOC_WINDOW = 0.90          # 100 % -> 10 %
 
-BASE = {**PARAMS, "regen_fraction": 0.6, "aux_power": 500.0}
+BASE = {**PARAMS, "regen_fraction": 1.0, "aux_power": 300.0}   # team baseline (was 0.6 regen, 500 W aux)
 
 
 def run_case(name, t, v, params, slope_deg=0.0, speed_scale=1.0):
@@ -53,7 +53,7 @@ def main():
     hilly = np.where(dist < dist[-1] / 2, grade, -grade)
 
     cases = [
-        ("Baseline (60% regen, 0.5 kW aux)", BASE, 0.0, 1.0),
+        ("Baseline (full regen, 0.3 kW aux)", BASE, 0.0, 1.0),
         ("No regenerative braking",          {**BASE, "regen_fraction": 0.0}, 0.0, 1.0),
         ("Cool day (0 C)",                   params_at_temperature(BASE, 0.0), 0.0, 1.0),
         ("Winter (-10 C)",                   params_at_temperature(BASE, -10.0), 0.0, 1.0),

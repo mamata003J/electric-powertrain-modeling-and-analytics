@@ -1,6 +1,10 @@
 parameter,change,consumption_change_low_pct,consumption_change_high_pct,swing_pct
-Vehicle mass,-/+10 %,-4.92,4.95,9.87
-Drag coefficient (Cd),-/+10 %,-3.7,3.72,7.41
-Frontal area,-/+10 %,-3.7,3.72,7.41
-Rolling resistance (Crr),-/+10 %,-2.68,2.68,5.36
-Gearbox efficiency,-/+2 points,2.52,-2.42,4.95
+Vehicle mass,-/+10 %,-6.07,6.12,12.19
+Drag coefficient (Cd),-/+10 %,-3.72,3.75,7.47
+Frontal area,-/+10 %,-3.72,3.75,7.47
+Rolling resistance (Crr),-/+10 %,-3.6,3.61,7.21
+Motor efficiency,-/+2 points,3.4,-3.28,6.69
+Inverter efficiency,-/+2 points,3.4,-3.28,6.69
+Gearbox efficiency,-/+2 points,3.15,-3.05,6.2
+Auxiliary load,-/+10 %,-0.33,0.33,0.66
+Battery resistance,-/+10 %,-0.16,0.16,0.32

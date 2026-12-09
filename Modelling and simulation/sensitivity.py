@@ -17,7 +17,7 @@ from params import PARAMS
 from drive_cycle import load_wltp
 from powertrain import run_powertrain
 
-BASE = {**PARAMS, "regen_fraction": 0.6, "aux_power": 500.0}
+BASE = {**PARAMS, "regen_fraction": 1.0, "aux_power": 300.0}   # team baseline (was 0.6 regen, 500 W aux)
 
 # (parameter, label, kind)  kind: "rel" = +-10 %, "loss" = +-20 % of the losses, "pts" = +-2 points
 TESTS = [
@@ -26,11 +26,11 @@ TESTS = [
     ("area",              "Frontal area",               "rel"),
     ("Crr",               "Rolling resistance (Crr)",   "rel"),
     ("aux_power",         "Auxiliary load",             "rel"),
-    ("regen_fraction",    "Regen share of braking",     "rel"),
+    # "Regen share of braking" removed: the team baseline already uses full regen (1.0)
     ("battery_resistance", "Battery resistance",        "rel"),
     ("gearbox_eff",       "Gearbox efficiency",         "pts"),
-    ("motor_loss_scale",  "Motor losses",               "loss"),
-    ("inverter_loss_scale", "Inverter losses",          "loss"),
+    ("motor_eff",         "Motor efficiency",           "pts"),   # was motor losses -/+20 % (loss map)
+    ("inverter_eff",      "Inverter efficiency",        "pts"),   # was inverter losses -/+20 % (loss map)
 ]
 
 
@@ -41,7 +41,7 @@ def consumption(params, t, v):
 def main():
     t, v = load_wltp()
     base = consumption(BASE, t, v)
-    print(f"Baseline: {base:.2f} kWh/100 km  (WLTP, 60% regen, 0.5 kW aux)\n")
+    print(f"Baseline: {base:.2f} kWh/100 km  (WLTP, full regen, 0.3 kW aux)\n")
 
     rows = []
     for key, label, kind in TESTS:
