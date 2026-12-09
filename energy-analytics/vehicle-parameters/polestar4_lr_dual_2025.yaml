@@ -11,7 +11,7 @@
 # Sources:
 #   polestar.com/uk/polestar-4/specifications  (power, torque, mass, dimensions, tyres, WLTP)
 #   evkx.net Polestar 4 Long range Dual motor  (102s2p cells, usable capacity)
-#   team vehicle sheet "Vehicle_v2_29Nov.docx" (Pratibha, 29 Nov 2026) = MAIN SOURCE: where it gives a value, that value is used
+#   team vehicle sheet "Polestar4_Vehicle_Parameters.docx" (Pratibha, 29 Nov 2026) = MAIN SOURCE: where it gives a value, that value is used
 #     (kerb 2355 kg, Cd 0.269, tyre 255/50 R20, 407 V,
 #      2 x 200 kW / 2 x 343 Nm, motor and inverter 0.90, 16,000 rpm, regen limit 0.3 g)
 #   Team engineering assumptions (agreed 29 Nov 2026; the sheet's values were assumed too):
