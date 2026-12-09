@@ -3,7 +3,7 @@ All model parameters in ONE place.
 
 Every value is marked with where it comes from:
   [SHEET]   from the final team vehicle sheet (Polestar4_Vehicle_Parameters.docx, Pratibha Gyawali)
-  [TEAM]    team assumption (29 Nov 2026), replaces an estimate in the sheet
+  [TEAM]    team assumption, replaces an estimate in the sheet
   [ASSUMED] the sheet has no usable value, so this is an assumption
 Car: Polestar 4 Long Range Dual Motor (2025), the LAB showroom car.
 """
