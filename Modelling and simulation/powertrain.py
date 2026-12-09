@@ -128,15 +128,17 @@ if __name__ == "__main__":
     describe_cycle(t, v)
     print()
 
-    # No regenerative braking (default in params.py)
-    r_no = run_powertrain(t, v)
+    # Team baseline: full regen, 0.3 kW auxiliary load
+    base = {**PARAMS, "regen_fraction": 1.0, "aux_power": 300.0}
+
+    # No regenerative braking
+    r_no = run_powertrain(t, v, {**base, "regen_fraction": 0.0})
     summary(r_no, "No regen")
     export_csv(t, r_no, "powertrain_results_wltp_no_regen.csv")
 
-    # With 60 % of braking torque recovered
-    p_regen = {**PARAMS, "regen_fraction": 0.6}
-    r_re = run_powertrain(t, v, p_regen)
-    summary(r_re, "Regen 60 %")
+    # With regenerative braking (team baseline). The file name is kept so the dashboard still finds it.
+    r_re = run_powertrain(t, v, base)
+    summary(r_re, "Regen (team baseline)")
     export_csv(t, r_re, "powertrain_results_wltp_regen60.csv")
 
     try:

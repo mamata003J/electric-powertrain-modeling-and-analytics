@@ -24,7 +24,7 @@ from temperature import params_at_temperature
 
 SOC_WINDOW = 0.90          # 100 % -> 10 %
 
-BASE = {**PARAMS, "regen_fraction": 1.0, "aux_power": 300.0}   # team baseline (was 0.6 regen, 500 W aux)
+BASE = {**PARAMS, "regen_fraction": 1.0, "aux_power": 300.0}   # team baseline
 
 
 def run_case(name, t, v, params, slope_deg=0.0, speed_scale=1.0):

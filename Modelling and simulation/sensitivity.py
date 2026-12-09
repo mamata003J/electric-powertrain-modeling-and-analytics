@@ -17,7 +17,7 @@ from params import PARAMS
 from drive_cycle import load_wltp
 from powertrain import run_powertrain
 
-BASE = {**PARAMS, "regen_fraction": 1.0, "aux_power": 300.0}   # team baseline (was 0.6 regen, 500 W aux)
+BASE = {**PARAMS, "regen_fraction": 1.0, "aux_power": 300.0}   # team baseline
 
 # (parameter, label, kind)  kind: "rel" = +-10 %, "loss" = +-20 % of the losses, "pts" = +-2 points
 TESTS = [
@@ -26,11 +26,10 @@ TESTS = [
     ("area",              "Frontal area",               "rel"),
     ("Crr",               "Rolling resistance (Crr)",   "rel"),
     ("aux_power",         "Auxiliary load",             "rel"),
-    # "Regen share of braking" removed: the team baseline already uses full regen (1.0)
     ("battery_resistance", "Battery resistance",        "rel"),
     ("gearbox_eff",       "Gearbox efficiency",         "pts"),
-    ("motor_eff",         "Motor efficiency",           "pts"),   # was motor losses -/+20 % (loss map)
-    ("inverter_eff",      "Inverter efficiency",        "pts"),   # was inverter losses -/+20 % (loss map)
+    ("motor_eff",         "Motor efficiency",           "pts"),
+    ("inverter_eff",      "Inverter efficiency",        "pts"),
 ]
 
 

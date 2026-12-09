@@ -6,27 +6,26 @@ Every value is marked with where it comes from:
   [TEAM]    team assumption (29 Nov 2026), replaces an estimate in the sheet
   [ASSUMED] the sheet has no usable value, so this is an assumption
 Car: Polestar 4 Long Range Dual Motor (2025), the LAB showroom car.
-Updated 9 Dec 2026 from the October draft sheet to the final sheet (old values in comments).
 """
 
 PARAMS = {
     # --- Vehicle / road load ---
-    "mass": 2455.0,            # kg    [SHEET]   kerb 2355 kg + 100 kg driver   (was 1600)
-    "Cd": 0.269,               # -     [SHEET]   (was 0.29)
-    "area": 2.60,              # m^2   [TEAM]    0.85 x width x height; sheet approx. 3.10   (was 2.3)
-    "Crr": 0.009,              # -     [TEAM]    typical EV tyre; sheet 280 N   (was 0.010)
-    "wheel_radius": 0.3815,    # m     [SHEET]   tyre 255/50 R20   (was 0.33)
+    "mass": 2455.0,            # kg    [SHEET]   kerb 2355 kg + 100 kg driver
+    "Cd": 0.269,               # -     [SHEET]
+    "area": 2.60,              # m^2   [TEAM]    0.85 x width x height; sheet approx. 3.10
+    "Crr": 0.009,              # -     [TEAM]    typical EV tyre; sheet 280 N
+    "wheel_radius": 0.3815,    # m     [SHEET]   tyre 255/50 R20
     "air_density": 1.2,        # kg/m^3 [ASSUMED] standard air
     "g": 9.81,                 # m/s^2
 
     # --- Gearbox (single speed) ---
-    "gear_ratio": 11.0,        # -     [ASSUMED] not in the final sheet; ~15,300 rpm at 200 km/h top speed   (was 9.0)
-    "gearbox_eff": 0.97,       # -     [ASSUMED] drivetrain efficiency not in the final sheet   (was 0.90)
+    "gear_ratio": 9.0,         # -     [ASSUMED] not in the final sheet; a typical EV is about 9
+    "gearbox_eff": 0.97,       # -     [ASSUMED] drivetrain efficiency not in the final sheet
 
     # --- Motor ---
     "motor_efficiency_model": "constant",  # "map" = losses depend on torque and speed; "constant" = motor_eff
-                                           # the final sheet gives one constant value   (was "map")
-    "motor_eff": 0.90,         # -     [SHEET]   (was 0.96)
+                                           # the final sheet gives one constant value
+    "motor_eff": 0.90,         # -     [SHEET]
     # Motor loss map (used when the model is "map"): loss in W = copper + iron + windage + constant
     #   copper = cu * T^2 (T in Nm), iron = iron * w^1.5, windage = wind * w^2 (w in rad/s)
     # [ASSUMED] typical permanent-magnet motor, tuned so the best efficiency is about 0.96-0.97
@@ -36,13 +35,13 @@ PARAMS = {
     "motor_loss_wind": 0.0006,
     "motor_loss_const": 80.0,
     "motor_loss_scale": 1.0,   # 1.0 = as above; used by the sensitivity test
-    "motor_max_torque": 686.0, # Nm    [SHEET]   2 x 343 Nm, two motors treated as one   (was 343)
-    "motor_max_power": 400e3,  # W     [SHEET]   2 x 200 kW   (was 200 kW)
+    "motor_max_torque": 686.0, # Nm    [SHEET]   2 x 343 Nm, two motors treated as one
+    "motor_max_power": 400e3,  # W     [SHEET]   2 x 200 kW
 
     # --- Inverter ---
     "inverter_efficiency_model": "constant",  # "map" = loss depends on power; "constant" = inverter_eff
-                                              # the final sheet gives one constant value   (was "map")
-    "inverter_eff": 0.90,      # -     [SHEET]   (was 0.96)
+                                              # the final sheet gives one constant value
+    "inverter_eff": 0.90,      # -     [SHEET]
     # Inverter loss map: loss in W = a0 + a1 * |P| + a2 * P^2 (P in W). [ASSUMED] typical
     # IGBT/SiC inverter: about 0.96 at light load, about 0.977 at 100 kW.
     "inverter_loss_a0": 100.0,

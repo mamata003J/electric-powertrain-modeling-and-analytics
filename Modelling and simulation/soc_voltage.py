@@ -11,7 +11,7 @@ from params import PARAMS
 from drive_cycle import load_wltp
 from simulate import drive_until_empty
 
-BASE = {**PARAMS, "regen_fraction": 0.6, "aux_power": 500.0}
+BASE = {**PARAMS, "regen_fraction": 1.0, "aux_power": 300.0}   # team baseline
 
 
 def main():
