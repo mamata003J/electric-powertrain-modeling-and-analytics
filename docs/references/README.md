@@ -27,7 +27,7 @@ These papers form the initial **core literature base** of the project.
 **Authors:** Xiaokang Li, Wenxu Niu, Haobin Tian  
 **Year:** 2024  
 **Journal:** World Electric Vehicle Journal  
-**DOI:** 10.3390/wevj15050208
+**DOI:** [10.3390/wevj15050208](https://doi.org/10.3390/wevj15050208)
 
 ### Role in this project
 
@@ -54,7 +54,7 @@ This reference will mainly support the later stages of the project when the simu
 **Authors:** Ilyès Miri, Abbas Fotouhi, Nathan Ewin  
 **Year:** 2021  
 **Journal:** International Journal of Energy Research  
-**DOI:** 10.1002/er.5700
+**DOI:** [10.1002/er.5700](https://doi.org/10.1002/er.5700)
 
 ### Role in this project
 
@@ -83,7 +83,8 @@ This paper will be used as a major reference when developing our own EV powertra
 **Authors:** Jacek Caban, Branislav Šarkan, Arkadiusz Małek, Szymon Dowkontt, Michal Loman  
 **Year:** 2026  
 **Journal:** Electronics  
-**DOI:** 10.3390/electronics15102018
+**Volume / article:** 15, 2018  
+**DOI:** [10.3390/electronics15102018](https://doi.org/10.3390/electronics15102018)
 
 ### Role in this project
 
@@ -119,7 +120,7 @@ This reference is particularly important for the transition from a simulation mo
 **Authors:** Bassam Adel, Mohamed M. A. Hassan  
 **Year:** 2025  
 **Journal:** AIMS Energy  
-**DOI:** 10.3934/energy.2025054
+**DOI:** [10.3934/energy.2025054](https://doi.org/10.3934/energy.2025054)
 
 ### Role in this project
 
@@ -149,7 +150,9 @@ This reference will help justify why the first version of our digital twin uses 
 ### 5. Energy-optimal Design and Control of Electric Powertrains under Motor Thermal Constraints
 
 **Authors:** Mouleeswar Konda, Theo Hofman, Mauro Salazar  
-**Year:** 2022
+**Year:** 2022  
+**Published in:** European Control Conference (ECC 2022)  
+**DOI:** [10.23919/ECC55457.2022.9838244](https://doi.org/10.23919/ECC55457.2022.9838244), preprint arXiv:2111.07711
 
 ### Role in this project
 

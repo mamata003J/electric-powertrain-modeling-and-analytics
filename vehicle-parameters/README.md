@@ -17,10 +17,10 @@ The sheet is the team's main source for all car values. The simulation
 |---|---|---|
 | Kerb mass | 2,355 kg | Official |
 | Drag coefficient (Cd) | 0.269 | Official |
-| Frontal area | approx. 3.10 m² | Not found |
+| Frontal area | 2.60 m² | Team assumption |
 | Tyre size | 255/50 R20 | Official |
-| Wheel radius | 0.3815 m | Calculated from the tyre size |
-| Rolling resistance | 280 N | Assumed |
+| Wheel radius | 0.3815 m | Calculated from the tyre size (rim 20 × 25.4 / 2 + 0.50 × 255 mm) |
+| Rolling resistance | Crr 0.009 | Team assumption |
 
 ## Powertrain
 
@@ -51,8 +51,9 @@ the team chose the following:
 | Parameter | Value used | Why |
 |---|---|---|
 | Test mass | 2,455 kg | kerb mass + 100 kg driver |
-| Frontal area | 2.60 m² | team assumption: 0.85 × width × height |
-| Rolling resistance | Crr 0.009 | team assumption: typical EV tyre |
+| Frontal area | 2.60 m² | team assumption: 0.85 × width 1.994 m × height 1.534 m |
+| Rolling resistance | Crr 0.009 | team assumption: typical EV tyre. The model computes the force as Crr × m × g, about 217 N at 2,455 kg |
+| Regenerative braking | full regen, up to 60 kW, from 5 km/h | team baseline (the sheet assumed a 0.3 g limit) |
 | Gear ratio | 9.0 | assumed: typical single-speed EV |
 | Gearbox efficiency | 0.97 | assumed |
 | Two motors | one combined 400 kW / 686 Nm motor | keeps the model simple |

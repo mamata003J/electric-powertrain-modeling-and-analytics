@@ -3,8 +3,10 @@
 **Owner:** Mamata Nepal (Modelling & Simulation)
 
 A simple powertrain model of the **Polestar 4 Long Range Dual Motor (2025)**, written in Python.
-It works backwards from the drive cycle to the battery and gives every signal a real car would
-log (speeds, torques, powers, battery voltage, current and SoC), one row per second.
+It works backwards from the drive cycle to the battery and simulates the signals a real car would
+log (speeds, torques, powers, battery voltage, current and SoC), one row per second. These are
+model outputs, not measurements. The equations are in `Model_Note.pdf` and
+[`../docs/EV_Powertrain_Equations.md`](../docs/EV_Powertrain_Equations.md).
 
 ```
 drive cycle -> vehicle (road load) -> gearbox -> motor -> inverter -> battery
@@ -58,7 +60,7 @@ and a 0.3 kW auxiliary load. This is a team assumption, not a measured setting o
 | Consumption | 19.5 kWh/100 km (24.6 without regen) |
 | Range, 100 % to 10 % SoC | 438 km |
 | Peak battery power | 77 kW |
-| Biggest effects | winter −10 °C: −29 % range; no regen: −21 %; mass ±10 %: ±6 % consumption |
+| Biggest effects | winter −10 °C: range −29 %; no regen: range −21 %; mass ±10 %: consumption ±6 % |
 | Charging 10 % to 80 % | about 33 min at 150 kW (20 °C) |
 
 ## Limits

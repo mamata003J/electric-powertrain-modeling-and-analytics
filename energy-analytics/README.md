@@ -21,7 +21,7 @@ It checks the data first, then turns it into tables (CSV) and figures for the te
 | Energy recovered by braking | 1.15 kWh (20 % of the energy taken) |
 | Battery-to-wheel efficiency | 78.6 % |
 | Peak battery power, driving / regen | 77 kW / 38 kW |
-| Biggest effects | no regen +26 %, winter cabin heating +22 % |
+| Biggest effects | consumption: no regen +26 %, cabin heating +2 kW +22 % |
 
 All results are **simulated, not measured**.
 

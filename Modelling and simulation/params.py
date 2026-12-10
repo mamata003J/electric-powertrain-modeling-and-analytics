@@ -12,8 +12,8 @@ PARAMS = {
     # --- Vehicle / road load ---
     "mass": 2455.0,            # kg    [SHEET]   kerb 2355 kg + 100 kg driver
     "Cd": 0.269,               # -     [SHEET]
-    "area": 2.60,              # m^2   [TEAM]    0.85 x width x height; sheet approx. 3.10
-    "Crr": 0.009,              # -     [TEAM]    typical EV tyre; sheet 280 N
+    "area": 2.60,              # m^2   [TEAM]    0.85 x width x height
+    "Crr": 0.009,              # -     [TEAM]    typical EV tyre
     "wheel_radius": 0.3815,    # m     [SHEET]   tyre 255/50 R20
     "air_density": 1.2,        # kg/m^3 [ASSUMED] standard air
     "g": 9.81,                 # m/s^2

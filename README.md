@@ -1,6 +1,37 @@
 # Electric Powertrain Modeling, Energy Analytics and Pilot Design
 
-EV powertrain digital twin for the LAB Electric Mobility Showroom car (Polestar 4 Long Range Dual Motor).
+Electric Vehicle (EV) Powertrain Digital Twin for the LAB Electric Mobility Showroom car
+(Polestar 4 Long Range Dual Motor, 2025). All results come from the model. Connecting it to measured
+data from the car (validation and real-time data) is the next step.
+
+## How the parts connect
+
+```
+vehicle-parameters/  ->  Modelling and simulation/  ->  energy-analytics/  ->  dashboard/
+ car values (sheet)      powertrain model (params.py)    checks, KPIs,          6-tab dashboard
+                         WLTP, scenarios, range          energy breakdown
+```
+
+## Main results (simulated, team baseline)
+
+WLTP cycle, full regenerative braking, 0.3 kW auxiliary load, 20 °C. The baseline is a team assumption.
+
+| Result | Value |
+|---|---|
+| Consumption (energy from the battery cells) | 19.5 kWh/100 km |
+| Range, 100 % to 10 % SoC | 438 km |
+| Polestar official (WLTP, at the charging plug) | 19.0–21.7 kWh/100 km |
+
+The official figure includes charging losses, so it is not directly comparable. Battery to battery,
+the model is about 14–23 % above the official figures (see [`energy-analytics/`](energy-analytics/README.md)).
+
+## Module READMEs
+
+- [Vehicle parameters](vehicle-parameters/README.md)
+- [Modelling and simulation](<Modelling and simulation/README.MD>)
+- [Energy analytics](energy-analytics/README.md)
+- [Dashboard](dashboard/README.md)
+- [Documentation and references](docs/README.md)
 
 ## Repository structure
 
@@ -13,6 +44,8 @@ EV powertrain digital twin for the LAB Electric Mobility Showroom car (Polestar 
 | `docs/` | Team | Research papers and references, powertrain equations |
 
 ## How to run
+
+Needs Python 3.10 or newer.
 
 ```
 pip install -r requirements.txt
