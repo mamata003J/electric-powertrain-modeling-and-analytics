@@ -9,7 +9,7 @@ Colours mean the same thing in every figure:
   green  = energy recovered by regenerative braking
   orange = losses
   yellow = auxiliaries (heating, electronics)
-  grey   = baseline, reference or assumed values
+  grey   = baseline or assumed values
   dark   = net result
 """
 from __future__ import annotations
@@ -131,14 +131,14 @@ def energy_and_soc(df: pd.DataFrame, path: Path):
 def efficiency(k: dict, params: dict, path: Path):
     """Fig 3: assumed component efficiencies (inputs) and the calculated whole-chain efficiency.
 
-    Inverter and gearbox are the constant values from the config file. The motor value
-    comes from the KPIs; with a constant motor efficiency in the config it equals that input.
+    Inverter and gearbox are the constant values from Mamata's params.py. The motor value
+    comes from the KPIs; with a constant motor efficiency it equals that input.
     The whole chain is calculated from the simulated energy flows (driving only).
     """
     names = ["Inverter", "Motor", "Gearbox", "Whole chain\nbattery → wheels"]
-    values = [params["inverter"]["efficiency"] * 100,
+    values = [params["inverter_eff"] * 100,
               k["Motor efficiency, motoring [%]"],
-              params["transmission"]["efficiency"] * 100,
+              params["gearbox_eff"] * 100,
               k["Battery-to-wheel efficiency [%]"]]
     colours = [LIGHT_GREY, LIGHT_GREY, LIGHT_GREY, BLUE]
 

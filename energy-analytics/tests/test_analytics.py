@@ -1,4 +1,5 @@
-"""Tests: hand-calculated KPIs, energy balance closure, data-quality detection.
+"""Tests: hand-calculated KPIs, energy balance closure, data-quality detection,
+and the connection to Mamata's powertrain model.
 
     python -m pytest -q
 """
@@ -11,8 +12,7 @@ import pytest
 
 ROOT = Path(__file__).parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from energy_analytics import analytics as an, schema
-from energy_analytics.reference_sim import load_cycle, load_params, override, simulate
+from energy_analytics import analytics as an, schema, team_model
 
 
 def simple_run():
@@ -38,28 +38,30 @@ def test_kpis_match_hand_calculation():
 
 
 @pytest.fixture(scope="module")
-def wltc():
-    params = load_params(ROOT / "vehicle-parameters" / "polestar4_lr_dual_2025.yaml")
-    cycle = load_cycle(ROOT / "input-data" / "drive-cycles" / "wltc_class3b.csv")
-    return params, cycle
+def wltp():
+    """One baseline run of Mamata's model on WLTP."""
+    return team_model.run()[0]
 
 
-def test_wltc_distance_is_official(wltc):
-    params, cycle = wltc
-    k = an.kpis(simulate(cycle, params))
-    assert k["Distance [km]"] == pytest.approx(23.266, abs=0.005)   # GTR No. 15 value
+def test_wltp_distance_is_official(wltp):
+    k = an.kpis(wltp)
+    assert k["Distance [km]"] == pytest.approx(23.26, abs=0.01)   # GTR No. 15 value
 
 
-@pytest.mark.parametrize("changes", [{}, {"regen.enabled": False}, {"auxiliary.power_W": 2000}])
-def test_energy_balance_closes(wltc, changes):
-    params, cycle = wltc
-    bd = an.energy_breakdown(simulate(cycle, override(params, changes)))
+@pytest.mark.parametrize("changes", [{}, {"regen_fraction": 0.0}, {"aux_power": 2300.0}])
+def test_energy_balance_closes(changes):
+    bd = an.energy_breakdown(team_model.run(changes)[0])
     assert abs(bd.attrs["balance_error_kWh"]) < 1e-9
 
 
-def test_reference_data_passes_quality_checks(wltc):
-    params, cycle = wltc
-    assert schema.all_passed(schema.validate(simulate(cycle, params)))
+def test_model_data_passes_quality_checks(wltp):
+    assert schema.all_passed(schema.validate(wltp))
+
+
+def test_same_result_as_mamatas_scripts(wltp):
+    """The analytics must give the same consumption as Mamata's own model."""
+    k = an.kpis(wltp)
+    assert k["Consumption [kWh/100 km]"] == pytest.approx(19.53, abs=0.01)
 
 
 def test_quality_checks_catch_bad_data():
@@ -76,15 +78,14 @@ def test_quality_checks_catch_bad_data():
     assert missing.set_index("Check").loc["Required columns present", "Detail"] == "soc"
 
 
-def test_no_regen_uses_more_energy(wltc):
-    params, cycle = wltc
-    base = an.kpis(simulate(cycle, params))["Consumption [kWh/100 km]"]
-    off = an.kpis(simulate(cycle, override(params, {"regen.enabled": False})))
+def test_no_regen_uses_more_energy(wltp):
+    base = an.kpis(wltp)["Consumption [kWh/100 km]"]
+    off = an.kpis(team_model.run({"regen_fraction": 0.0})[0])
     assert off["Consumption [kWh/100 km]"] > base
     assert off["Energy regenerated [kWh]"] == pytest.approx(0.0, abs=1e-6)
 
 
-# --- edge cases added 29 Nov 2026 -------------------------------------------
+# --- edge cases --------------------------------------------------------------
 
 def test_car_standing_still_gives_nan_not_crash():
     """Distance 0 and no regen: ratios become NaN instead of a division-by-zero error."""
@@ -106,9 +107,8 @@ def test_program_stops_on_bad_data():
     schema.stop_if_failed(schema.validate(simple_run()))     # good data: no error
 
 
-def test_breakdown_groups_keep_the_total(wltc):
-    params, cycle = wltc
-    bd = an.energy_breakdown(simulate(cycle, params))
+def test_breakdown_groups_keep_the_total(wltp):
+    bd = an.energy_breakdown(wltp)
     grouped = bd.groupby("Group")["Energy [kWh]"].sum()
     assert grouped.sum() == pytest.approx(bd.attrs["chemical_energy_kWh"])
     # chemical energy = terminal energy + battery internal losses

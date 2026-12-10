@@ -1,11 +1,11 @@
 ,Energy [kWh],Share [%],Group
-Aerodynamic drag,1.3958,30.2873,Air drag
-Rolling resistance,1.4008,30.396,Rolling resistance
+Aerodynamic drag,1.3903,30.6106,Air drag
+Rolling resistance,1.4006,30.8367,Rolling resistance
 Road grade,0.0,0.0,Road grade and speed change
 Kinetic energy change,0.0,0.0,Road grade and speed change
-Friction brakes,0.0067,0.1462,Component and braking losses
-Gearbox losses,0.1884,4.0889,Component and braking losses
-Motor losses,0.6744,14.6329,Component and braking losses
-Inverter losses,0.7151,15.5168,Component and braking losses
-Battery internal losses,0.0773,1.6771,Component and braking losses
-Auxiliary load,0.15,3.2548,Auxiliaries
+Friction brakes,0.0218,0.4803,Component and braking losses
+Gearbox losses,0.1797,3.9558,Component and braking losses
+Motor losses,0.644,14.1785,Component and braking losses
+Inverter losses,0.6844,15.0681,Component and braking losses
+Battery internal losses,0.0712,1.5674,Component and braking losses
+Auxiliary load,0.15,3.3025,Auxiliaries

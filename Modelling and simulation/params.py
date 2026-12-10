@@ -25,7 +25,7 @@ PARAMS = {
     # --- Motor ---
     "motor_efficiency_model": "constant",  # "map" = losses depend on torque and speed; "constant" = motor_eff
                                            # the final sheet gives one constant value
-    "motor_eff": 0.90,         # -     [SHEET]
+    "motor_eff": 0.90,         # -     [ASSUMED] value in the sheet, marked assumed there
     # Motor loss map (used when the model is "map"): loss in W = copper + iron + windage + constant
     #   copper = cu * T^2 (T in Nm), iron = iron * w^1.5, windage = wind * w^2 (w in rad/s)
     # [ASSUMED] typical permanent-magnet motor, tuned so the best efficiency is about 0.96-0.97
@@ -41,7 +41,7 @@ PARAMS = {
     # --- Inverter ---
     "inverter_efficiency_model": "constant",  # "map" = loss depends on power; "constant" = inverter_eff
                                               # the final sheet gives one constant value
-    "inverter_eff": 0.90,      # -     [SHEET]
+    "inverter_eff": 0.90,      # -     [ASSUMED] value in the sheet, marked assumed there
     # Inverter loss map: loss in W = a0 + a1 * |P| + a2 * P^2 (P in W). [ASSUMED] typical
     # IGBT/SiC inverter: about 0.96 at light load, about 0.977 at 100 kW.
     "inverter_loss_a0": 100.0,

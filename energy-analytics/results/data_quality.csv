@@ -3,6 +3,6 @@ Enough rows,True,1800 rows (minimum 2)
 Required columns present,True,all present
 No missing values,True,0 missing values
 Time checks,True,constant step of 1 s
-SOC checks,True,"min 0.856, max 0.900"
+SOC checks,True,"min 0.954, max 1.000"
 Power checks,True,largest difference from V x I: 0 W
 Speed checks,True,no negative speed

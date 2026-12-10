@@ -1,7 +1,7 @@
 """Data contract: the format every dataset must have before I analyse it.
 
-Any data that goes into the analytics - from Mamata's model, from my reference
-simulation, or later from real CAN/OBD logs of the showroom car - must use
+Any data that goes into the analytics - from Mamata's model now, or later from
+real CAN/OBD logs of the showroom car - must use
 these column names and units. validate() checks a dataset and returns a small
 table of checks, so wrong data is caught before it gives wrong results.
 

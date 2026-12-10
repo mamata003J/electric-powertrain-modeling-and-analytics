@@ -3,7 +3,7 @@
 All functions take a DataFrame that follows `schema.COLUMNS` (SI units, sign
 convention: + traction / discharge, - regeneration / charge) and return plain
 numbers or DataFrames. They do not depend on where the data came from
-(reference simulation, team model, or measured CAN/OBD data).
+(Mamata's powertrain model now, measured CAN/OBD data from the car later).
 
 Core relationships
 ------------------
@@ -12,6 +12,10 @@ Core relationships
 * Energy                E = integral P(t) dt   (sum of P x dt, using the real time step)
 * Efficiency            eta = E_out / E_in     (energy-weighted, not a mean of ratios)
 * Consumption           kWh/100 km = E_net [kWh] / distance [km] * 100
+
+Energy is counted as the energy taken from the battery cells: power at the terminals
+(V x I) plus the battery's internal loss (I^2 R), when the data has that loss column.
+This is the same rule as in Mamata's model.
 """
 from __future__ import annotations
 
@@ -74,16 +78,25 @@ def add_derived(df: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
+def cell_power(df: pd.DataFrame) -> np.ndarray:
+    """Power taken from the battery cells: terminal power + internal loss (if known)."""
+    p = df["power_battery_W"].to_numpy()
+    if "loss_battery_W" in df:
+        p = p + df["loss_battery_W"].to_numpy()
+    return p
+
+
 def kpis(df: pd.DataFrame, usable_capacity_kwh: float | None = None) -> dict:
     """Headline KPIs for one run."""
     dt = _dt(df)
     v = df["speed_mps"].to_numpy()
-    p = df["power_battery_W"].to_numpy()
+    p = df["power_battery_W"].to_numpy()        # at the terminals: used for peak power
+    pc = cell_power(df)                         # from the cells: used for energy
     distance_km = float(np.sum(v * dt) / 1000)
     duration_s = float(np.sum(dt))
 
-    e_trac = energy_kwh(np.clip(p, 0, None), dt)
-    e_regen = energy_kwh(np.clip(-p, 0, None), dt)
+    e_trac = energy_kwh(np.clip(pc, 0, None), dt)
+    e_regen = energy_kwh(np.clip(-pc, 0, None), dt)
     e_net = e_trac - e_regen
     soc = df["soc"].to_numpy()
     d_soc = float(soc[0] - soc[-1])
@@ -185,8 +198,9 @@ def by_phase(df: pd.DataFrame) -> pd.DataFrame:
     """Distance, energy and consumption per drive-cycle phase."""
     d = df.assign(_dt=_dt(df))
     d["_dist"] = d["speed_mps"] * d["_dt"]
-    d["_e"] = d["power_battery_W"] * d["_dt"]
-    d["_regen"] = np.clip(-d["power_battery_W"], 0, None) * d["_dt"]
+    pc = cell_power(df)
+    d["_e"] = pc * d["_dt"]
+    d["_regen"] = np.clip(-pc, 0, None) * d["_dt"]
     g = d.groupby("phase", sort=False)
     out = pd.DataFrame({
         "Duration [s]": g["_dt"].sum(),
@@ -204,7 +218,7 @@ def by_phase(df: pd.DataFrame) -> pd.DataFrame:
 def compare(results: dict[str, dict], baseline: str) -> pd.DataFrame:
     """Compare KPI dicts of several scenarios against a baseline."""
     cols = ["Consumption [kWh/100 km]", "Energy regenerated [kWh]",
-            "SOC used [%-points]", "Peak traction power [kW]", "Estimated range [km]"]
+            "SOC used [%-points]", "Peak traction power [kW]", "Range [km]"]
     t = pd.DataFrame({name: {c: k.get(c, np.nan) for c in cols} for name, k in results.items()}).T
     base = t.loc[baseline, "Consumption [kWh/100 km]"]
     t["Change vs baseline [%]"] = (t["Consumption [kWh/100 km]"] / base - 1) * 100
