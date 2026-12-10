@@ -78,7 +78,7 @@ def main():
             ax.spines[s].set_visible(False)
         for s in ("left", "bottom"):
             ax.spines[s].set_color(grid)
-    fig.suptitle("DC fast charging 10 % to 80 % (stand-in model)", color=ink, fontsize=11)
+    fig.suptitle("DC fast charging 10 % to 80 %", color=ink, fontsize=11)
     fig.tight_layout()
     fig.savefig("charging_curve.png", dpi=150)
     print("Saved: charging_curve.png")

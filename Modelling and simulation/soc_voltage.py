@@ -41,7 +41,7 @@ def main():
             ax.spines[s].set_color(grid)
     a1.axhline(10, color=muted, linewidth=0.8, linestyle="--")
     a1.text(km[0], 12.5, f"10 % reached at {trip['range_km']:.0f} km", ha="left", fontsize=8, color=muted)
-    fig.suptitle("Battery over a whole trip: charge and voltage fall together (stand-in car)",
+    fig.suptitle("Battery over a whole trip: charge and voltage fall together",
                  color=ink, fontsize=11)
     fig.tight_layout()
     fig.savefig("soc_voltage.png", dpi=150)

@@ -113,7 +113,7 @@ def plot(rows):
             ax.spines[s].set_visible(False)
         for s in ("left", "bottom"):
             ax.spines[s].set_color(grid)
-    fig.suptitle("EV powertrain simulation: WLTP scenarios (stand-in car)", color=ink, fontsize=11)
+    fig.suptitle("EV powertrain simulation: WLTP scenarios", color=ink, fontsize=11)
     fig.tight_layout()
     fig.savefig("scenario_results.png", dpi=150)
     print("Saved: scenario_results.png")

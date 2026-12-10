@@ -109,7 +109,7 @@ def plot(rows, base):
     ax.legend(handles=[Patch(color=blue, label="Parameter lower"),
                        Patch(color=orange, label="Parameter higher")],
               frameon=False, fontsize=8, loc="lower right")
-    ax.set_title("Sensitivity test: what changes consumption most (WLTP, stand-in car)",
+    ax.set_title("Sensitivity test: what changes consumption most (WLTP)",
                  color=ink, fontsize=11, loc="left")
     fig.tight_layout()
     fig.savefig("sensitivity_results.png", dpi=150)
