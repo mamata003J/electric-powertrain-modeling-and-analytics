@@ -3,7 +3,6 @@
 **Electric Vehicle (EV) Powertrain Digital Twin for the LAB Electric Mobility Showroom car**
 (Polestar 4 Long Range Dual Motor, 2025)
 
-RDI 3.6 · LAB University of Applied Sciences
 
 The digital twin follows the car's energy from the wheels back to the battery. It shows how much
 energy the car uses, how far it can drive, where the energy goes and what changes it most.
