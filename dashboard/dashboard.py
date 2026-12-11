@@ -285,7 +285,7 @@ with tabs[3]:
 # ================================================================ 5. WHAT IF?
 PRESETS = {
     "Baseline": dict(temp=20, kg=0, speed=100, regen=True, cd=0.269, crr=0.009),
-    "Finnish winter (−10 °C)": dict(temp=-10, kg=0, speed=100, regen=True, cd=0.269, crr=0.010),
+    "Finnish winter (−10 °C)": dict(temp=-10, kg=0, speed=100, regen=True, cd=0.269, crr=0.009),
     "Full car (+400 kg)": dict(temp=20, kg=400, speed=100, regen=True, cd=0.269, crr=0.009),
     "Fast driver (+15 %)": dict(temp=20, kg=0, speed=115, regen=True, cd=0.269, crr=0.009),
     "No regen": dict(temp=20, kg=0, speed=100, regen=False, cd=0.269, crr=0.009),

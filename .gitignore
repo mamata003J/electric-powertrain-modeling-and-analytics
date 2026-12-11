@@ -6,3 +6,8 @@ __pycache__/
 venv/
 .DS_Store
 Thumbs.db
+
+# Test images written by validate.py and vehicle_block.py
+validation.png
+validation_selftest.png
+vehicle_block_test.png

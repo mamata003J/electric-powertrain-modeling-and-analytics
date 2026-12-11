@@ -31,7 +31,8 @@ from powertrain import run_powertrain
 COLUMNS = {"time": "time_s", "speed": "speed_kmh", "current": "current_A",
            "voltage": "voltage_V", "soc": "soc_pct"}
 
-BASE = {**PARAMS, "regen_fraction": 0.6, "aux_power": 500.0}
+# Team baseline, the same as in the other scripts
+BASE = {**PARAMS, "regen_fraction": 1.0, "aux_power": 300.0}
 
 
 def load_measured(path):
@@ -64,8 +65,12 @@ def validate(data, params=BASE, plot_file="validation.png"):
     meas = {k: resample(t, data[k], t1) for k in ("current", "voltage", "soc")}
     if meas["current"] is not None:
         metrics("current", "A", res["current"], meas["current"])
-        e_model = res["energy_kwh"]
-        e_meas = float(np.sum(res["voc"] * meas["current"]) * 1.0 / 3.6e6)
+        if meas["voltage"] is not None:      # energy at the battery terminals, both sides
+            e_model = float(np.sum(res["voltage"] * res["current"]) / 3.6e6)
+            e_meas = float(np.sum(meas["voltage"] * meas["current"]) / 3.6e6)
+        else:                                # no measured voltage: use the model's
+            e_model = res["energy_kwh"]
+            e_meas = float(np.sum(res["voc"] * meas["current"]) / 3.6e6)
         print(f"  energy      model {e_model:.3f} kWh   measured {e_meas:.3f} kWh   "
               f"difference {(e_model / e_meas - 1) * 100:+.1f} %")
     if meas["voltage"] is not None:

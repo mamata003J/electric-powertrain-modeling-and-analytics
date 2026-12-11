@@ -3,7 +3,7 @@ All model parameters in ONE place.
 
 Every value is marked with where it comes from:
   [SHEET]   from the final team vehicle sheet (Polestar4_Vehicle_Parameters.docx, Pratibha Gyawali)
-  [TEAM]    team assumption, replaces an estimate in the sheet
+  [TEAM]    team assumption
   [ASSUMED] the sheet has no usable value, so this is an assumption
 Car: Polestar 4 Long Range Dual Motor (2025), the LAB showroom car.
 """
@@ -51,7 +51,7 @@ PARAMS = {
 
     # --- Regenerative braking ---
     # Share of the braking torque taken by the motor (0 = no regen, 0.6 = 60 %).
-    "regen_fraction": 0.0,     #       [ASSUMED] the scripts run 0 % and 60 %
+    "regen_fraction": 0.0,     #       [ASSUMED] the scripts run 0 % and 100 %
     # Regen limits: no regen below 5 km/h, fading in to full at 15 km/h;
     # the motor/battery can absorb at most 60 kW while braking.
     "regen_min_speed_kmh": 5.0,    # [ASSUMED]

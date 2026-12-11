@@ -4,7 +4,7 @@ Block 1: Vehicle (road load) model
 Input : speed profile v(t) in m/s
 Output: force, power, torque and speed at the wheels
 
-Reference car: Tesla Model 3 RWD (approximate values, replace later).
+Reference car: Polestar 4 Long Range Dual Motor (2025), values in params.py.
 """
 
 import numpy as np
