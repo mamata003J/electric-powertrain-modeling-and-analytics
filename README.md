@@ -1,121 +1,113 @@
 # Electric Powertrain Modeling, Energy Analytics and Pilot Design
 
-Electric Vehicle (EV) Powertrain Digital Twin for the LAB Electric Mobility Showroom car
-(Polestar 4 Long Range Dual Motor, 2025). All results come from the model. Connecting it to measured
-data from the car (validation and real-time data) is the next step.
+**Electric Vehicle (EV) Powertrain Digital Twin for the LAB Electric Mobility Showroom car**
+(Polestar 4 Long Range Dual Motor, 2025)
+
+RDI 3.6 · LAB University of Applied Sciences
+
+The digital twin follows the car's energy from the wheels back to the battery. It shows how much
+energy the car uses, how far it can drive, where the energy goes and what changes it most.
+One team pipeline connects the car values, the powertrain model, the energy analytics and an
+interactive dashboard. All results are simulated. Connecting the twin to data logged from the
+real car is the next step.
+
+## Team
+
+| Member | Role | Folder |
+|---|---|---|
+| Pratibha Gyawali | Powertrain & Vehicles | [`vehicle-parameters/`](vehicle-parameters/README.md) |
+| Mamata Nepal | Modelling & Simulation | [`Modelling and simulation/`](<Modelling and simulation/README.MD>) |
+| Sajib Chandra Das | Data & Analytics | [`energy-analytics/`](energy-analytics/README.md) |
+| Kashif Jawad Mazhar | Visualization | [`dashboard/`](dashboard/README.md) |
 
 ## How the parts connect
 
 ```
-vehicle-parameters/  ->  Modelling and simulation/  ->  energy-analytics/  ->  dashboard/
- car values (sheet)      powertrain model (params.py)    checks, KPIs,          6-tab dashboard
-                         WLTP, scenarios, range          energy breakdown
+vehicle-parameters/   ->   Modelling and simulation/   ->   energy-analytics/   ->   dashboard/
+car values (sheet)         powertrain model                 data checks, KPIs,       6-tab digital
+                           vehicle > gearbox > motor        energy breakdown,        twin dashboard
+                           > inverter > battery             scenarios, tests
 ```
 
-## Main results (simulated, team baseline)
+1. **Vehicle parameters:** the car's values, each marked as official, calculated, team assumption or assumed.
+2. **Modelling and simulation:** a five-block model drives the official WLTC Class 3 cycle and
+   simulates speeds, torques, powers, battery voltage, current and state of charge (SoC) every second.
+3. **Energy analytics:** checks the data, then calculates consumption, range, regeneration,
+   the energy breakdown, results per cycle phase and scenario comparisons.
+4. **Dashboard:** shows the car, the model, a drive through the cycle, where the energy goes,
+   what-if scenarios and how far the results can be trusted.
 
-WLTP cycle, full regenerative braking, 0.3 kW auxiliary load, 20 °C. The baseline is a team assumption.
+## Main results
+
+WLTC Class 3 cycle, full regenerative braking, 0.3 kW auxiliary load, 20 °C (team baseline).
 
 | Result | Value |
 |---|---|
-| Consumption (energy from the battery cells) | 19.5 kWh/100 km |
-| Range, 100 % to 10 % SoC | 438 km |
-| Polestar official (WLTP, at the charging plug) | 19.0–21.7 kWh/100 km |
+| **Consumption** (energy from the battery cells) | **19.5 kWh/100 km** |
+| **Range** (100 % to 10 % SoC) | **438 km** |
+| Energy recovered by braking | 1.15 kWh per cycle (20 % of the energy taken) |
+| Battery-to-wheel efficiency | 78.6 % |
+| Peak battery power, driving / regen | 77 kW / 38 kW |
+| DC charging 10 % to 80 % | about 33 min |
 
-The official figure includes charging losses, so it is not directly comparable. Battery to battery,
-the model is about 14–23 % above the official figures (see [`energy-analytics/`](energy-analytics/README.md)).
+What changes the result most:
 
-## Module READMEs
+| Scenario | Effect |
+|---|---|
+| Winter, −10 °C | range −29 % |
+| No regenerative braking | range −21 % |
+| Cabin heating +2 kW | consumption +22 % |
+| Vehicle mass ±10 % | consumption ±6 % |
 
-- [Vehicle parameters](vehicle-parameters/README.md)
-- [Modelling and simulation](<Modelling and simulation/README.MD>)
-- [Energy analytics](energy-analytics/README.md)
-- [Dashboard](dashboard/README.md)
-- [Documentation and references](docs/README.md)
+Polestar's official figure is 19.0–21.7 kWh/100 km, measured at the charging plug, so it includes
+charging losses. Battery to battery, the model is about 14–23 % above the official figures,
+possibly because of the assumed motor and inverter efficiencies (0.90 each). Details are in
+[`energy-analytics/`](energy-analytics/README.md).
 
-## Repository structure
+## Quick start
 
-| Folder | Owner | What is in it |
-|---|---|---|
-| `vehicle-parameters/` | Pratibha Gyawali | Vehicle parameter sheet for the Polestar 4 |
-| `Modelling and simulation/` | Mamata Nepal | Powertrain model (vehicle, gearbox, motor, inverter, battery blocks), WLTP simulation, scenarios, sensitivity, charging, results |
-| `energy-analytics/` | Sajib Chandra Das | Data checks, KPIs (kWh/100 km, range, regen), energy breakdown, scenario comparison, figures and tests |
-| `dashboard/` | Kashif Jawad Mazhar | Streamlit digital twin dashboard |
-| `docs/` | Team | Research papers and references, powertrain equations |
-
-## How to run
-
-Needs Python 3.10 or newer.
+Needs Python 3.10 or newer. From the repository root:
 
 ```
 pip install -r requirements.txt
 
-# Dashboard (from the repository root)
+# Dashboard
 streamlit run dashboard/dashboard.py
 
-# Energy analytics: KPIs, figures and tests
+# Energy analytics: tables, figures and tests
 python energy-analytics/run_analysis.py
-pytest energy-analytics/tests
+python -m pytest energy-analytics/tests
+
+# Powertrain model (inside its folder)
+cd "Modelling and simulation"
+python powertrain.py
 ```
 
-## Team members and roles
+## Repository structure
 
-- Pratibha Gyawali – Powertrain & Vehicles: Understands real electric vehicle systems and decides what the digital twin needs to represent.
-- Mamata Nepal – Simulation & Modelling: Develops powertrain models and runs simulations of system behavior.
-- Sajib Chandra Das – Data & Analytics: Analyzes power, energy, efficiency, and system data.
-- Kashif Jawad Mazhar – Visualization: Presents data, analysis, and simulation results through graphs and visual tools.
+| Path | What is in it |
+|---|---|
+| `vehicle-parameters/` | Vehicle parameter sheet for the Polestar 4 |
+| `Modelling and simulation/` | Five model blocks, WLTC simulation, scenarios, sensitivity, range, charging, validation script, `Model_Note.pdf` |
+| `energy-analytics/` | Data format and checks, KPIs, energy breakdown, figures, 14 tests |
+| `dashboard/` | Streamlit dashboard and its connection to the model |
+| `docs/` | Powertrain equations and five research papers |
+| `requirements.txt` | Python packages for the whole project |
 
-## Project Overview
+## Assumptions and limits
 
-This university team project focuses on designing and developing a digital twin of an electric vehicle (EV) powertrain for the Electric Mobility showroom.
+- The baseline (full regenerative braking, 0.3 kW auxiliary load, 20 °C) is a team assumption,
+  not a measured setting of the car.
+- Frontal area (2.60 m²), rolling resistance (Crr 0.009), gear ratio (9.0) and the motor and inverter
+  efficiencies (0.90 each) are assumptions. The two motors are modelled as one combined 400 kW motor.
+- The model has not yet been validated against measured data from the car.
 
-The project includes power system modeling, data and energy analytics, simulation, visualization, and pilot preparation.
+## Next steps
 
-The work starts with understanding the relevant EV powertrain components and continues toward developing models, analyzing system data, performing simulations, visualizing results, and preparing a digital twin pilot.
+- Log a real drive with the showroom car (OBD or CAN) and compare it with the model
+  (`Modelling and simulation/validate.py` is ready for this).
+- Confirm the assumed values, mainly the efficiencies and the gear ratio.
 
-## Project Objectives
+## References
 
-The main objectives of the project are to:
-
-- Understand the main components and operation of an EV powertrain
-- Develop suitable models for the powertrain system
-- Perform data and energy analysis
-- Carry out powertrain simulations
-- Visualize important data and simulation results
-- Develop a digital twin concept
-- Prepare a pilot demonstration
-
-## Main Project Areas
-
-### 1. Powertrain Modeling
-Study the EV powertrain and develop suitable models for the project.
-
-### 2. Energy and Data Analytics
-Analyze relevant power, energy, efficiency, and system data.
-
-### 3. Simulation
-Use the developed models to study the behavior of the EV powertrain under different operating conditions.
-
-### 4. Visualization
-Present important data, analysis, and simulation results using clear graphs and other suitable visualization methods.
-
-### 5. Digital Twin and Pilot
-Combine the modeling, analytics, simulation, and visualization work toward the development of a digital twin and pilot demonstration.
-
-## Project Workflow
-
-```
-Understanding EV Powertrain Components
-↓
-Powertrain Modeling
-↓
-Data & Energy Analytics
-↓
-Simulation
-↓
-Visualization
-↓
-Digital Twin
-↓
-Pilot Preparation
-```
+Research papers and the powertrain equations are in [`docs/`](docs/README.md).
