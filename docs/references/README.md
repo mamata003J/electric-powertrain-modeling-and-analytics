@@ -206,27 +206,15 @@ This paper will mainly support advanced stages of the project, particularly if t
 
 The literature will be used approximately in the following order:
 
-```text
-Modeling Literature Review
-        ↓
-Define EV Powertrain Architecture
-        ↓
-Develop Longitudinal Vehicle Model
-        ↓
-Develop Motor / Inverter / Transmission Models
-        ↓
-Develop Battery and SOC Model
-        ↓
-Implement Regenerative Braking
-        ↓
-Run Drive-Cycle Simulation
-        ↓
-Energy Analytics
-        ↓
-Model Validation
-        ↓
-Real-World Data Interface
-        ↓
-Visualization / Dashboard
-        ↓
-Digital-Twin Pilot
+1. Modeling Literature Review
+2. Define EV Powertrain Architecture
+3. Develop Longitudinal Vehicle Model
+4. Develop Motor / Inverter / Transmission Models
+5. Develop Battery and SOC Model
+6. Implement Regenerative Braking
+7. Run Drive-Cycle Simulation
+8. Energy Analytics
+9. Model Validation
+10. Real-World Data Interface
+11. Visualization / Dashboard
+12. Digital-Twin Pilot

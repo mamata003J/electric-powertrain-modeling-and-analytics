@@ -122,7 +122,7 @@ def energy_and_soc(df: pd.DataFrame, path: Path):
     a2.plot(t, soc, color=BLUE)
     a2.set_ylabel("State of charge [%]")
     a2.set_xlabel("Time [min]")
-    a2.set_title(f"Battery state of charge: {soc.iloc[0]:.1f} % → {soc.iloc[-1]:.1f} %")
+    a2.set_title(f"Battery state of charge: {soc.iloc[0]:.1f} % to {soc.iloc[-1]:.1f} %")
     _phase_lines(a2, df)
     a2.set_xlim(t.iloc[0], t.iloc[-1])
     fig.savefig(path); plt.close(fig)
@@ -135,7 +135,7 @@ def efficiency(k: dict, params: dict, path: Path):
     comes from the KPIs; with a constant motor efficiency it equals that input.
     The whole chain is calculated from the simulated energy flows (driving only).
     """
-    names = ["Inverter", "Motor", "Gearbox", "Whole chain\nbattery → wheels"]
+    names = ["Inverter", "Motor", "Gearbox", "Whole chain\nbattery to wheels"]
     values = [params["inverter_eff"] * 100,
               k["Motor efficiency, motoring [%]"],
               params["gearbox_eff"] * 100,
@@ -198,7 +198,7 @@ def phase_consumption(ph: pd.DataFrame, path: Path, overall: float):
     ax.set_ylim(0, c.max() * 1.2)
     ax.set_ylabel("Consumption [kWh/100 km]")
     ax.grid(axis="x", visible=False)
-    ax.set_title("5. Higher speed → higher consumption (air drag grows with speed²)")
+    ax.set_title("5. Higher speed, higher consumption (air drag grows with speed²)")
     fig.savefig(path); plt.close(fig)
 
 

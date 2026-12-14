@@ -5,10 +5,10 @@
 Interactive digital twin dashboard of the **Polestar 4 Long Range Dual Motor (2025)** in the
 LAB Electric Mobility Showroom. The results come from the team's chain:
 
-vehicle parameters (sheet in `vehicle-parameters/`, entered in `Modelling and simulation/params.py`) → powertrain model (`Modelling and simulation/`)
-→ energy analytics (`energy-analytics/`) → this dashboard.
+vehicle parameters (sheet in `vehicle-parameters/`, entered in `Modelling and simulation/params.py`) -> powertrain model (`Modelling and simulation/`)
+-> energy analytics (`energy-analytics/`) -> this dashboard.
 
-Team baseline on the WLTP cycle: **19.5 kWh/100 km** and **438 km** range (100 % → 10 % SoC).
+Team baseline on the WLTP cycle: **19.5 kWh/100 km** and **438 km** range (100 % -> 10 % SoC).
 
 ## How to open it
 

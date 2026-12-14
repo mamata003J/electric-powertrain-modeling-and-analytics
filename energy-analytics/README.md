@@ -29,7 +29,7 @@ All results are **simulated, not measured**.
 
 ```
 vehicle-parameters/        Modelling and simulation/       energy-analytics/          dashboard/
-Pratibha: car values  ──►  Mamata: powertrain model   ──►  Sajib: checks, KPIs,  ──►  Kashif: visual
+Pratibha: car values  ->   Mamata: powertrain model   ->   Sajib: checks, KPIs,  ->   Kashif: visual
                                                            breakdown, figures
 ```
 
@@ -58,8 +58,8 @@ To add a scenario, add one line to `SCENARIOS` in `run_analysis.py` (any value i
 ## How it works
 
 ```
- Mamata's model ─► 1 RUN ─► 2 CHECK ─► 3-6 ANALYSE ─► 7 FIGURES
-                   team_model  schema.py   analytics.py   plots.py  → results/
+Mamata's model -> 1 RUN         -> 2 CHECK   -> 3-6 ANALYSE  -> 7 FIGURES
+                  team_model.py    schema.py    analytics.py    plots.py -> results/
 ```
 
 1. **Run** Mamata's model on WLTP and collect every signal, one row per second.
@@ -166,14 +166,14 @@ the quality checks run first, so a wrong file is stopped before it gives wrong r
 
 ```
 energy-analytics/
-├── run_analysis.py               main script, runs the 7 steps in order
-├── src/energy_analytics/
-│   ├── team_model.py             RUN      connection to Mamata's model
-│   ├── schema.py                 CHECK    data format and quality checks
-│   ├── analytics.py              ANALYSE  KPIs, breakdown, phases, scenarios
-│   └── plots.py                  SHOW     the figures
-├── tests/test_analytics.py       14 automated tests
-└── results/                      output, recreated on every run (CSV + figures/)
+  - run_analysis.py               main script, runs the 7 steps in order
+  - src/energy_analytics/
+      - team_model.py             RUN      connection to Mamata's model
+      - schema.py                 CHECK    data format and quality checks
+      - analytics.py              ANALYSE  KPIs, breakdown, phases, scenarios
+      - plots.py                  SHOW     the figures
+  - tests/test_analytics.py       14 automated tests
+  - results/                      output, recreated on every run (CSV + figures/)
 ```
 
 ## Tests

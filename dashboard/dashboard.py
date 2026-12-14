@@ -1,6 +1,6 @@
 """EV Powertrain Digital Twin - Electric Mobility Showroom dashboard.
 
-Polestar 4 Long Range Dual Motor. Every number is computed live:
+Polestar 4 Long Range Dual Motor. The results are computed by the model:
   car values (Pratibha Gyawali) -> powertrain model (Mamata Nepal) -> energy analytics (Sajib Chandra Das)
   -> this dashboard (Kashif Jawad Mazhar). The connection is in team_model.py.
 
@@ -12,10 +12,10 @@ import streamlit as st
 
 import team_model as tm
 
-st.set_page_config(page_title="Polestar 4 Digital Twin", page_icon="⚡", layout="wide",
+st.set_page_config(page_title="Polestar 4 Digital Twin", layout="wide",
                    initial_sidebar_state="collapsed")
 
-# ---------------------------------------------------------------- look and feel
+# Look and feel
 BLUE, ORANGE, AQUA, YELLOW, VIOLET = "#257de0", "#f47230", "#00b894", "#f2a600", "#6a4ce2"
 GREY, TEXT, GRID = "#9aa3ad", "#191919", "#e6e8eb"
 
@@ -45,7 +45,7 @@ def show(fig):
     st.plotly_chart(fig, width="stretch", config={"displaylogo": False})
 
 
-# ---------------------------------------------------------------- model runs (cached)
+# Model runs (cached)
 @st.cache_data
 def baseline():
     df, s, an = tm.run(tm.TEAM_PARAMS, tm.load_cycle())
@@ -92,12 +92,12 @@ CAP = P["battery_capacity_kwh"]
 base_k = tm.analytics.kpis(base_an, usable_capacity_kwh=CAP)
 base_bd = tm.analytics.energy_breakdown(base_an)
 
-# ---------------------------------------------------------------- header
+# Header
 h1, h2 = st.columns([3, 2])
 with h1:
     st.title("Polestar 4 Digital Twin")
-    st.markdown("<span class='muted'>EV powertrain model of the LAB Electric Mobility Showroom car · "
-                "WLTP drive cycle · every value computed live</span>", unsafe_allow_html=True)
+    st.markdown("<span class='muted'>EV powertrain model of the LAB Electric Mobility Showroom car, "
+                "WLTP drive cycle, values computed by the model</span>", unsafe_allow_html=True)
 with h2:
     c1, c2, c3 = st.columns(3)
     c1.metric("Consumption", f"{base_s['consumption_kwh_100km']:.1f}", "kWh/100 km", delta_color="off")
@@ -106,13 +106,13 @@ with h2:
 
 with st.sidebar:
     st.markdown("**Team**")
-    st.markdown("Pratibha Gyawali · Powertrain & vehicle data  \nMamata Nepal · Simulation & modelling  \n"
-                "Sajib Chandra Das · Data & analytics  \nKashif Jawad Mazhar · Visualization")
+    st.markdown("Pratibha Gyawali: Powertrain & vehicle data  \nMamata Nepal: Simulation & modelling  \n"
+                "Sajib Chandra Das: Data & analytics  \nKashif Jawad Mazhar: Visualization")
 
-tabs = st.tabs(["1 · The car", "2 · How the twin works", "3 · Drive it", "4 · Where the energy goes",
-                "5 · What if?", "6 · Can we trust it?"])
+tabs = st.tabs([r"1\. The car", r"2\. How the twin works", r"3\. Drive it", r"4\. Where the energy goes",
+                r"5\. What if?", r"6\. Can we trust it?"])
 
-# ================================================================ 1. THE CAR
+# 1. The car
 with tabs[0]:
     st.subheader("Polestar 4 Long Range Dual Motor (2025)")
     st.caption("The two motors (front and rear) are modelled as one combined 400 kW / 686 Nm motor.")
@@ -140,25 +140,25 @@ with tabs[0]:
         ("Regenerative braking", "full regen, up to 60 kW, from 5 km/h", "Team assumption"),
     ], columns=["Parameter", "Value used in the model", "Source"])
     st.dataframe(src, width="stretch", hide_index=True)
-    st.caption("Official = published by Polestar · Calculated = derived from official values · "
+    st.caption("Official = published by Polestar, Calculated = derived from official values, "
                "Assumed / Team assumption = not measured. The team baseline (full regenerative braking, "
                "0.3 kW auxiliary load, 20 °C) is a team assumption, not a measured setting of the car.")
 
-# ================================================================ 2. HOW THE TWIN WORKS
+# 2. How the twin works
 with tabs[1]:
     st.subheader("From drive cycle to battery: five blocks in a chain")
     st.caption("Every second of the drive cycle goes through the same chain, "
                "from the wheels back to the battery.")
     e = base_bd["Energy [kWh]"]
     blocks = [
-        ("1 · Vehicle", "Road load at the wheels", "F = ½ρ·Cd·A·v² + Crr·m·g + m·a",
+        ("1. Vehicle", "Road load at the wheels", "F = ½ρ·Cd·A·v² + Crr·m·g + m·a",
          f"{e['Aerodynamic drag'] + e['Rolling resistance']:.2f} kWh to air and tyres"),
-        ("2 · Gearbox", f"Ratio {P['gear_ratio']:.0f}, η {P['gearbox_eff']:.2f}", "T_motor = T_wheel / (i·η)",
+        ("2. Gearbox", f"Ratio {P['gear_ratio']:.0f}, η {P['gearbox_eff']:.2f}", "T_motor = T_wheel / (i·η)",
          f"{e['Gearbox losses']:.2f} kWh lost"),
-        ("3 · Motor", f"{P['motor_max_power'] / 1e3:.0f} kW, η {P['motor_eff']:.2f}", "P_elec = P_mech / η",
+        ("3. Motor", f"{P['motor_max_power'] / 1e3:.0f} kW, η {P['motor_eff']:.2f}", "P_elec = P_mech / η",
          f"{e['Motor losses']:.2f} kWh lost"),
-        ("4 · Inverter", f"η {P['inverter_eff']:.2f}", "P_dc = P_ac / η", f"{e['Inverter losses']:.2f} kWh lost"),
-        ("5 · Battery", f"{CAP:.0f} kWh, {P['battery_voc']:.0f} V", "I = (V_oc − √(V_oc² − 4RP)) / 2R",
+        ("4. Inverter", f"η {P['inverter_eff']:.2f}", "P_dc = P_ac / η", f"{e['Inverter losses']:.2f} kWh lost"),
+        ("5. Battery", f"{CAP:.0f} kWh, {P['battery_voc']:.0f} V", "I = (V_oc − √(V_oc² − 4RP)) / 2R",
          f"{e['Battery internal losses']:.2f} kWh lost, SoC tracked"),
     ]
     cols = st.columns(5)
@@ -194,7 +194,7 @@ with tabs[1]:
                f"green = needed to move the car. Regenerative braking returned {base_k['Energy regenerated [kWh]']:.2f} kWh "
                "during the cycle; the flows shown are net values.")
 
-# ================================================================ 3. DRIVE IT
+# 3. Drive it
 with tabs[2]:
     st.subheader("Drive the WLTC cycle second by second")
     t_sel = st.slider("Time in the cycle (s): move it to follow the car", 0, int(base_df["time_s"].max()), 1500, step=1)
@@ -241,7 +241,7 @@ with tabs[2]:
         fig.add_vline(x=t_sel, line=dict(color=TEXT, width=1, dash="dot"))
         show(style(fig, 230, "%", "Time (s)", legend=False).update_layout(title="State of charge"))
 
-# ================================================================ 4. WHERE THE ENERGY GOES
+# 4. Where the energy goes
 with tabs[3]:
     st.subheader("Energy analytics: where does the energy go?")
     k = base_k
@@ -282,7 +282,7 @@ with tabs[3]:
     with st.expander("All KPIs"):
         st.dataframe(pd.Series(k, name="Value").round(3), width="stretch")
 
-# ================================================================ 5. WHAT IF?
+# 5. What if?
 PRESETS = {
     "Baseline": dict(temp=20, kg=0, speed=100, regen=True, cd=0.269, crr=0.009),
     "Finnish winter (−10 °C)": dict(temp=-10, kg=0, speed=100, regen=True, cd=0.269, crr=0.009),
@@ -345,7 +345,7 @@ with tabs[4]:
         fig.update_yaxes(autorange="reversed")
         show(fig)
 
-# ================================================================ 6. CAN WE TRUST IT?
+# 6. Can we trust it?
 with tabs[5]:
     st.subheader("Can we trust the numbers?")
     st.markdown("**Verification** (done): does the code calculate what it should? "
