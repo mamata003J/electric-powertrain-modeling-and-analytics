@@ -70,11 +70,22 @@ Values Polestar does not publish were labelled **Assumed** or **Not found**:
 - **Variant note:** Single Motor (620 km) would give 94 ÷ 620 ≈ 151.6 Wh/km.
 - **Defined workflow:** confirm vehicle -> calculate reference -> prepare WLTP profile -> run model -> compare using `Error % = |model - real| ÷ real × 100` and `RMSE` -> adjust only unverified values if error is large while keeping official fixed, logging changes.
 
-**Why validation was not run:**
-- Key parameters remain unconfirmed assumptions; comparison against 159 Wh/km before confirming them would measure assumption uncertainty rather than real-vehicle accuracy.
-- No measured vehicle log (current, voltage, SoC over time) was available for cycle-by-cycle validation.
-- Role 1 scope covers research, requirements, and sheets; model run output was not confirmed in this phase.
-Validation remains a documented plan only; no model Wh/km, error %, or RMSE result is claimed.
+## **7. Validation Methodology & Status**
+
+- **Reference target:** 159 Wh/km, calculated from 94 kWh usable capacity ÷ 590 km WLTP range (Polestar 4 Long Range Dual Motor, 20-inch wheels; battery-side). Polestar's 19.0-21.7 kWh/100 km figure is at the charging socket and includes charging losses, so it is not used.
+- **Variant note:** Single Motor variant (620 km WLTP) would give 94 ÷ 620 ≈ 151.6 Wh/km.
+- **Defined workflow:**
+  1. Confirm the real reference vehicle and parameters (done).
+  2. Calculate battery-side reference consumption from usable capacity ÷ WLTP range (done: 159 Wh/km).
+  3. Prepare second-by-second WLTP Class 3 speed profile (0-131.3 km/h, 1 Hz) (done).
+  4. Run the model over the WLTP cycle with the final parameter sheet (regen returned to battery + auxiliary load) and compute total energy ÷ distance in Wh/km.
+  5. Compare using `Error % = |model - real| ÷ real × 100` ([Approximation error](https://en.wikipedia.org/wiki/Approximation_error)) and `RMSE = √(1/n Σ (model - real)²)` ([RMSE](https://en.wikipedia.org/wiki/Root-mean-square_deviation)).
+  6. If error is large, adjust only unverified/assumed values (aux load, regen share, efficiencies, Crr, frontal area) while keeping official values fixed, and log every change with the new error.
+
+**Why validation was not run in this phase:**
+- Several core parameters in the final sheet remain **Assumed** (motor/inverter efficiency 0.90, Crr 0.009, frontal area 2.60 m², regen limit 0.3 g, and simulation placeholders gear ratio 9.0 / gearbox efficiency 0.97) because Polestar does not publish them. Comparing model output against 159 Wh/km before confirming these values would measure assumption uncertainty rather than real-vehicle accuracy.
+- Cycle-by-cycle validation also requires real measured battery data (current, voltage, SoC over time), which is not available for the vehicle.
+- Validation remains a documented plan only; no model Wh/km, error %, or RMSE result is claimed until those parameters and measured data are confirmed.
 
 ## 8. References
 
