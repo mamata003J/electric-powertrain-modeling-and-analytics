@@ -1,6 +1,6 @@
 # Role 1 Work Summary - Powertrain and Vehicles
 
-**Owner:** Prathibhagyawali (Powertrain & Vehicles)  
+**Owner:** Prathibha Gyawali (Powertrain & Vehicles)  
 
 ## 1. Initial Research: EV Powertrain Components & Operation
 
