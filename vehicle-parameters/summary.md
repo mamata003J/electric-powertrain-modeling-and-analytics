@@ -105,7 +105,6 @@ Values Polestar does not publish were labelled **Assumed** or **Not found**:
 - [King, Park, Clock & Watrous (1992) - Motor efficiency test data (SAE 920445)](https://www.sae.org/publications/technical-papers/content/920445/)
 - [Approximation error - Wikipedia](https://en.wikipedia.org/wiki/Approximation_error)
 - [Root-mean-square deviation - Wikipedia](https://en.wikipedia.org/wiki/Root-mean-square_deviation)
-- NASA-TM-82836: rolling resistance test data (NASA technical report, general rolling-resistance background)
 
 ### Vehicle & Official Polestar Data
 - [Polestar 4 UK specifications](https://www.polestar.com/uk/polestar-4-models/polestar-4-coupe/specifications/)
