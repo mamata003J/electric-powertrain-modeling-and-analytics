@@ -85,6 +85,11 @@ Gear ratio and drivetrain efficiency are marked **Not found** in the parameter s
 
 Battery minimum voltage changes with state of charge and cannot be written as a fixed parameter value (confirmed by Team 8). In the Signal Sheet, ~360 V is used only as an assumed lower-bound operating range, not as an official fixed minimum. Battery maximum voltage is not published; nominal 407 V is used as a simplified upper reference only, not the physical maximum.
 
+### Additional Notes for Review
+
+- **Regen baseline vs sheet limit:** The sheet records an assumed regenerative braking limit of 0.3 g, while the simulation baseline uses full regen up to 60 kW from 5 km/h. This is explicitly documented under "How the model uses the sheet" as a simulation baseline, not a contradiction.
+- **External power and frontal area classification:** External power output (3.3 kW) is Official (Polestar Vehicle-to-Load specification), while frontal area (2.60 m²) is Assumed because Polestar does not publish it (estimated from body dimensions).
+
 ## References
 
 ### Vehicle & Official Polestar Data
