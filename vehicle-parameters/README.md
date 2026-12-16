@@ -61,6 +61,20 @@ the team chose the following:
 The motor and inverter efficiencies (0.90 each) are the values with the most effect on
 the result that still need to be confirmed with real data from the car.
 
+The motor and inverter efficiencies (0.90 each) are the values with the most effect on the result that still need to be confirmed with real data from the car.
+
+### Why assumed values are used and why they are acceptable
+
+The simulation cannot run with missing inputs. Values not published by Polestar are explicitly labelled **Team assumption** or **Assumed**, each with a stated engineering basis (frontal area 2.60 m² from body dimensions, Crr 0.009 for a typical EV tyre, motor/inverter efficiency 0.90 as a typical EV drive baseline, max motor speed 16,000 rpm, regen limit 0.3 g, equal torque split). Assumed values were discussed and reviewed with Team 8 in class and marked acceptable for the simulation baseline. No assumed value is presented as official data. Where no reasonable basis exists (gear ratio, drivetrain efficiency), the parameter sheet states **Not found** rather than inventing a value.
+
+### Simulation placeholders for missing values
+
+Gear ratio and drivetrain efficiency are marked **Not found** in the parameter sheet because Polestar does not publish them. Because the simulation requires these inputs to run, the model uses documented placeholders — **gear ratio 9.0** (typical single-speed EV) and **gearbox efficiency 0.97** — listed in the table above. These are simulation-only assumptions, not official vehicle data, and remain adjustable when real vehicle data is confirmed.
+
+### Battery voltage clarification
+
+Battery minimum voltage changes with state of charge and cannot be written as a fixed parameter value (confirmed by Team 8). In the Signal Sheet, ~360 V is used only as an assumed lower-bound operating range, not as an official fixed minimum. Battery maximum voltage is not published; nominal 407 V is used as a simplified upper reference only, not the physical maximum.
+
 ## Acknowledgements
 
 The vehicle and powertrain values in this sheet were collected with a lot of help from
