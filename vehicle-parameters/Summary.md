@@ -1,4 +1,4 @@
-# Role 1 Work Summary - Powertrain and Vehicles
+Powertrain and Vehicles
 
 **Owner:** Prathibha Gyawali (Powertrain & Vehicles)  
 
