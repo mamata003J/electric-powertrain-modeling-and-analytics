@@ -64,12 +64,6 @@ Values Polestar does not publish were labelled **Assumed** or **Not found**:
 
 **Team 8 confirmation:** All assumed values were discussed and reviewed with Team 8 in class before use and marked acceptable for the simulation baseline.
 
-## 7. Validation Methodology & Status
-
-- **Reference target:** 159 Wh/km, calculated from 94 kWh usable capacity ÷ 590 km WLTP range (battery-side; Polestar's 19.0-21.7 kWh/100 km is at the charging socket with charging losses, so not used).
-- **Variant note:** Single Motor (620 km) would give 94 ÷ 620 ≈ 151.6 Wh/km.
-- **Defined workflow:** confirm vehicle -> calculate reference -> prepare WLTP profile -> run model -> compare using `Error % = |model - real| ÷ real × 100` and `RMSE` -> adjust only unverified values if error is large while keeping official fixed, logging changes.
-
 ## **7. Validation Methodology & Status**
 
 - **Reference target:** 159 Wh/km, calculated from 94 kWh usable capacity ÷ 590 km WLTP range (Polestar 4 Long Range Dual Motor, 20-inch wheels; battery-side). Polestar's 19.0-21.7 kWh/100 km figure is at the charging socket and includes charging losses, so it is not used.
