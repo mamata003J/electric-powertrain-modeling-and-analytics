@@ -1,6 +1,6 @@
 # Vehicle parameters
 
-**Owner:** Prathibhagyawali (Powertrain & Vehicles)
+**Owner:** Prathibha Gyawali (Powertrain & Vehicles)
 
 This folder holds the vehicle parameter sheet for the car we model: the **Polestar 4 Long Range Dual Motor (2025)** in the LAB Electric Mobility Showroom. The sheet is the team's main source for all car values. The simulation (`Modelling and simulation/params.py`), the energy analytics and the dashboard use these values.
 
